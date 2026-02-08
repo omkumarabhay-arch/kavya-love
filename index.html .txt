@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kavya ❤️</title>
+
+<!-- Romantic fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* QUESTION PAGE */
+#questionPage{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+h1{font-size:40px;color:white;}
+
+button{
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:white;
+  box-shadow:0 0 15px rgba(255,77,109,0.7);
+}
+
+.no{
+  position:absolute;
+  background:gray;
+  color:white;
+}
+
+/* LOVE PAGE */
+#lovePage{
+  display:none;
+  height:100vh;
+  background:radial-gradient(circle at top,#ff758c,#ff7eb3,#ffb199);
+  color:white;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  animation:fadeIn 2s ease forwards;
+}
+
+/* Romantic glowing text */
+.loveText{
+  font-family:'Great Vibes',cursive;
+  font-size:70px;
+  text-shadow:0 0 25px rgba(255,255,255,0.9);
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{opacity:0.7;text-shadow:0 0 10px #fff;}
+  to{opacity:1;text-shadow:0 0 35px #fff;}
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* FLOATING ROSES */
+.rose{
+  position:fixed;
+  bottom:-50px;
+  font-size:28px;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg);opacity:1;}
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION PAGE -->
+<div id="questionPage">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button class="yes" id="yesBtn">YES 💖</button>
+  <button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+<!-- LOVE PAGE -->
+<div id="lovePage">
+  <div class="loveText">I love you Kavya ❤️</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+/* NO button runs away 😜 */
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+});
+
+/* YES clicked → show romantic page */
+yesBtn.addEventListener("click",()=>{
+  document.getElementById("questionPage").style.display="none";
+  const lovePage=document.getElementById("lovePage");
+  lovePage.style.display="flex";
+  startRoses();
+});
+
+/* Floating roses 🌹 */
+function startRoses(){
+  setInterval(()=>{
+    const rose=document.createElement("div");
+    rose.className="rose";
+    rose.innerHTML="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=(4+Math.random()*4)+"s";
+    rose.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(rose);
+    setTimeout(()=>rose.remove(),8000);
+  },300);
+}
+</script>
+
+</body>
+</html>
